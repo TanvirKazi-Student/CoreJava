@@ -1,20 +1,16 @@
-//package accessmodifirechaild;
-//
-//import accessmodifire.DefoultAccesModifire;
-//
+package accessmodifirechaild;
+
+import accessmodifire.DefoultAccesModifire;
+//They not alow another class 
 //public class DefoultAccesModifireSubClassAnotherPackage extends DefoultAccesModifire {
 //
-//	DefoultAccesModifireSubClassAnotherPackage() {
-//
-//	}
-//
 //	public static void main(String[] args) {
-//		DefoultAccesModifireSubClassAnotherPackage d1 = new DefoultAccesModifireSubClassAnotherPackage();
-//		DefoultAccesModifire c1 = new DefoultAccesModifire();
+//		DefoultAccesModifireSubClassAnotherPackage c1 = new DefoultAccesModifireSubClassAnotherPackage();
 //		System.out.println(c1.rollno);
 //		System.out.println(c1.name);
 //		System.out.println(c1.collName);
 //		System.out.println(c1.instName);
 //		c1.displayName();
 //	}
+//	
 //}

@@ -8,12 +8,13 @@ public class ProtectedAccessModifire {
 	protected ProtectedAccessModifire() {
 		
 	}
+	
 	protected void test() {
 		System.out.println("protected with non staic method test");
 	}
 
 	protected static void demo() {
-		System.out.println("protected with non staic method demo");
+		System.out.println("protected with staic method demo");
 	}
 
 	public static void main(String[] args) {
