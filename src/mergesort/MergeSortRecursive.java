@@ -8,22 +8,19 @@ import java.util.Arrays;
 public class MergeSortRecursive {
 
 	public static void main(String[] args) {
-		int[] a = { 1, 2, 3, 4, 23, 13, 56, 9 };
-		int[] sorted = mergeSortRecursive(a);
+		int[] arr = { 1, 2, 3, 4, 23, 13, 56, 9 };
+		int[] sorted = mergeSortRecursive(arr, 0, arr.length - 1);
 		System.out.println(Arrays.toString(sorted));
 	}
 
-	public static int[] mergeSortRecursive(int[] array) {
-		if (array.length == 1) {
-			return array;
-		}
+	public static int[] mergeSortRecursive(int[] arr, int str, int end) {
+		  if (str == end) {
+	            return new int[] { arr[str] };
+	        }
 
-		int mid = array.length / 2;
-
-		int[] left = Arrays.copyOfRange(array, 0, mid);
-		int[] right = Arrays.copyOfRange(array, mid, array.length);
-		left = mergeSortRecursive(left);
-		right = mergeSortRecursive(right);
+		int mid = (str + end) / 2;
+		int[] left = mergeSortRecursive(arr, str, mid);
+		int[] right = mergeSortRecursive(arr, mid + 1, end);
 		return marge(left, right);
 
 	}
@@ -33,24 +30,16 @@ public class MergeSortRecursive {
 		int i = 0, j = 0, k = 0;
 		while (i < left.length && j < right.length) {// not go out of bound so use this condition
 			if (left[i] < right[j]) {
-				ans[k] = left[i];
-				i++;
-				k++;
+				ans[k++] = left[i++];
 			} else {
-				ans[k] = right[j];
-				j++;
-				k++;
+				ans[k++] = right[j++];
 			}
-			while (i < left.length) {
-				ans[k] = left[i];
-				i++;
-				k++;
-			}
-			while (j < right.length) {
-				ans[k] = right[j];
-				j++;
-				k++;
-			}
+		}
+		while (i < left.length) {
+			ans[k++] = left[i++];
+		}
+		while (j < right.length) {
+			ans[k++] = right[j++];
 		}
 		return ans;
 	}

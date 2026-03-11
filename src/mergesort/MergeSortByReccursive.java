@@ -3,6 +3,7 @@ package mergesort;
 import java.util.Arrays;
 
 //merge the sort by recursive (divide and conquer)
+//timecomplexity is O(nlogn)
 public class MergeSortByReccursive {
 
 	public static void main(String[] args) {
@@ -21,6 +22,7 @@ public class MergeSortByReccursive {
 	}
 
 	public static void merge(int[] a, int start, int mid, int end) {
+		//create new empty arry for merge element
 		int ans[] = new int[a.length];
 		int i = start, j = mid + 1, k = start;
 

@@ -5,7 +5,6 @@ import java.util.Arrays;
 public class QuickSort {
 
 	public static void main(String[] args) {
-
 		int[] a = { 30, 40, 0, 5, 6, 90, 1, 50, 7 };
 		quickSort(a, 0, a.length - 1);
 		System.out.println(Arrays.toString(a));
