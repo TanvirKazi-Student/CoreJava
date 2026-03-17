@@ -31,8 +31,20 @@ public class Student {
 	@Override
 	public String toString() {
 		return "[name=" + name + ", age=" + age + ", year=" + year + ", degree=" + degree + ", college=" + college
-				+ ", blood=" + blood + ", gender=" + gender + ", rolls=" + roll + "]";
+				+ ", blood=" + blood + ", gender=" + gender + ", rolls=" + roll + ", marks=" + marks + "]";
 
 	}
 
+	public void displayStudentData() {
+		System.out.println("Name: " + name);
+		System.out.println("Age: " + age);
+		System.out.println("Year: " + year);
+		System.out.println("Degree: " + degree);
+		System.out.println("Blood: " + blood);
+		System.out.println("Gender: " + gender);
+		System.out.println("Roll: " + roll);
+		System.out.println("Marks: " + marks);
+
+		System.out.println("--------------------------------------------------------------");
+	}
 }

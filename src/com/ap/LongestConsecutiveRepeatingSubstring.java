@@ -17,7 +17,7 @@ public class LongestConsecutiveRepeatingSubstring {
 				ct++;
 			} else if (ct > 0) {
 				if (ct > max) {
-					max = ct;
+				 	max = ct;
 					index = i;
 				}
 				ct = 0;

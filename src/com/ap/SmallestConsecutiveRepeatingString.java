@@ -8,7 +8,7 @@ public class SmallestConsecutiveRepeatingString {
 	}
 
 	public static void smallestConsecutiveRepeatingString(String s) {
-		int min = 2, ct = 0, index = 0;
+		int min = 9, ct = 0, index = 0;
 
 		for (int i = 0; i < s.length() - 1; i++) {
 			if (s.charAt(i) == s.charAt(i + 1)) {

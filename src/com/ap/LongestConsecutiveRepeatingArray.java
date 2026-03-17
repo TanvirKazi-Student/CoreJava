@@ -3,7 +3,7 @@ package com.ap;
 public class LongestConsecutiveRepeatingArray {
 //Array
 	public static void main(String[] args) {
-		int[] a = { 1, 1, 2, 2, 2, 3, 4, 4, 5, 5, 5, 5, 6, 6 };
+		int[] a = { 1, 1, 2, 2, 2, 3, 4, 4, 5, 5, 5, 5, 6, 6, 5, 5, 5, 5, 5, 5 };
 
 		longesteRepatingSubSqunce(a);
 	}
