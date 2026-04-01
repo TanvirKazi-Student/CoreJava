@@ -15,10 +15,10 @@ public class MethodPowerAndPrime {
 		return pow;
 	}
 
-	//den * den use for go half
+	//den * den use for go root n 
 	public static void prime(int num) {
 		int den = 2;
-		while (den*den <= num) {
+		while (num!=0) {
 			if (num % den*den == 0) {
 				break;
 			}

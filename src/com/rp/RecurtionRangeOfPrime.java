@@ -2,7 +2,7 @@ package com.rp;
 
 public class RecurtionRangeOfPrime {
 	public static void main(String[] args) {
-		rangOfPrime(100, 200);
+		rangOfPrime(1, 100);
 	}
 
 	public static void rangOfPrime(int start, int end) {
@@ -17,13 +17,14 @@ public class RecurtionRangeOfPrime {
 	public static boolean prime(int start, int den) {
 		if (start <= 1) {
 			return false;
-		} else if (den == start) {
-			return true;
-
-		} else if (start % den == 0) {
-			return false;
-		} else {
-			return prime(start, den + 1);
 		}
+		if (den * den > start) {// use this go root n (den*den) best compar to (n/2)
+			return true;
+		}
+		if (start % den == 0) {
+			return false;
+		}
+		return prime(start, den + 1);
+
 	}
 }
