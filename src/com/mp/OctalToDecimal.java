@@ -1,6 +1,6 @@
 package com.mp;
-
-public class ReturnOctalToDecimal {
+//divide by 10 and multiplay with 8
+public class OctalToDecimal {
 	public static void main(String[] args) {
 		System.out.println(octalToDecimal(126));
 	}

@@ -1,6 +1,6 @@
 package com.mp;
-
-public class ReturnDecimalToHexadecimal {
+//divide by 16 
+public class DecimalToHexadecimal {
 	public static void main(String[] args) {
 		System.out.println(decimalToHexadecimal(9));
 	}

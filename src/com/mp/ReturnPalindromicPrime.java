@@ -14,15 +14,14 @@ public class ReturnPalindromicPrime {
 		for (int i = num; i != 0; i++) {
 			rev = rev * 10 + (num % 10);
 			num /= 10;
-
 		}
 		return num == rev;
 	}
 
 	public static boolean isprime(int num) {
 		int den = 2;
-		while (num > den) {
-			if (num % den == 0) {
+		while (den * den <= num) {
+			if (num % den * den == 0) {
 				return false;
 			}
 			den++;

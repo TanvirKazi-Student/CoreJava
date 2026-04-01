@@ -1,8 +1,8 @@
 package com.mp;
-
-public class ReturnHappyNumber {
+//reaches 1 when replaced by the sum of the squares of its digits repeatedly. 
+public class HappyNumber {
 	public static void main(String[] args) {
-//		System.out.println(isHappy(19));
+		System.out.println(isHappy(19));
 
 		if (isHappy(19)) {
 			System.out.println("Happy number");

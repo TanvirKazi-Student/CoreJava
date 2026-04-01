@@ -1,9 +1,10 @@
 package com.mp;
 
+//A strong number sum of the factorials of its individual digits is equal to the original number. 
 public class ReturnStrongNumber {
 	public static void main(String[] args) {
-	boolean res = isStrong(145);
-	System.out.println(res);
+		boolean res = isStrong(145);
+		System.out.println(res);
 	}
 
 	public static boolean isStrong(int num) {

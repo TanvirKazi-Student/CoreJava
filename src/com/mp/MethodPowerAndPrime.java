@@ -15,15 +15,16 @@ public class MethodPowerAndPrime {
 		return pow;
 	}
 
+	//den * den use for go half
 	public static void prime(int num) {
 		int den = 2;
-		while (num > den) {
-			if (num % den == 0) {
+		while (den*den <= num) {
+			if (num % den*den == 0) {
 				break;
 			}
 			den++;
 		}
-		if (den == num) {
+		if (den*den > num) {
 			System.out.println("it is prime");
 		} else {
 			System.out.println("it is not prime ");
