@@ -5,8 +5,8 @@ import java.util.Arrays;
 public class MergeArrayInZigZag {
 
 	public static void main(String[] args) {
-		int[] a = { 2, 3, 4, 5, 6, 7 };
-		int[] b = { 8, 9, 10, 11, 12 };
+		int[] a = { 9, 8, 6, 5, 3 };
+		int[] b = { 4, 3, 2, 5, 3, 2 };
 
 		int[] result = mergeArrayInZigZag(a, b);
 		System.out.println(Arrays.toString(result));
@@ -14,8 +14,8 @@ public class MergeArrayInZigZag {
 
 	public static int[] mergeArrayInZigZag(int[] a, int[] b) {
 		int[] ans = new int[a.length + b.length];
-		int i = 0;
-		int j = 0;
+		int i = 0;//point a & b
+		int j = 0;//point ans
 		while (j < ans.length) {
 			if (i < (a.length < b.length ? a.length : b.length)) {
 				ans[j] = a[i];

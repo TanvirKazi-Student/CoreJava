@@ -2,23 +2,26 @@ package com.ap;
 
 import java.util.Arrays;
 
-//use two pointer Approach
+//use two pointer Approach (Unsorted Array)
 public class RemoveDuplicates {
 
 	public static void main(String[] args) {
 		int[] ar = { 2, 4, 2, 3, 2, 1, 3, 6 };
 		System.out.println(Arrays.toString(removeDuplicates(ar)));
+//		System.out.println(Arrays.toString(frequncy(ar)));
 	}
 
+	// out put of frequncy method [3, 1, -1, 2, -1, 1, -1, 1]
 	public static int[] removeDuplicates(int[] ar) {
 		int[] ct = frequncy(ar);
-		int count = 0;
+		int count = 0;// 3
 		for (int i = 0; i < ar.length; i++) {
 			if (ct[i] == -1) {
 				count++;
 			}
 		}
-		int[] ans = new int[ar.length - count];
+		// final out put[2,4,3,1,6]
+		int[] ans = new int[ar.length - count];// 5=8-3
 		for (int i = 0, j = 0; i < ar.length; i++) {
 			if (ct[i] != -1) {
 				ans[j] = ar[i];
@@ -41,8 +44,6 @@ public class RemoveDuplicates {
 					}
 				}
 				ct[i] = count;
-//				System.out.println("Element " + ar[i] + " occurs " + count + "times");
-
 			}
 		}
 		return ct;

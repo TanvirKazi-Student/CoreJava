@@ -1,7 +1,7 @@
 package com.ap;
 
 import java.util.Iterator;
-//Reverse Array Using temp
+//Reverse Array Using temp (two pointer approch)
 public class ReversArray02 {
 
 	public static void main(String[] args) {

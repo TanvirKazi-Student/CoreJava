@@ -12,6 +12,7 @@ public class Intersect {
 	}
 
 	public static int[] intersector(int[] a, int[] b) {
+//		[T,T,F]
 		boolean[] check = new boolean[b.length];
 		int count = 0;
 		for (int i = 0; i < a.length; i++) {
@@ -23,12 +24,12 @@ public class Intersect {
 			}
 		}
 		int[] ans = new int[count];
-		int index = 0;
+		int k = 0;
 
 		for (int j = 0; j < b.length; j++) {
 			if (check[j]) {
-				ans[index] = b[j];
-				index++;
+				ans[k] = b[j];
+				k++;
 			}
 		}
 		return ans;

@@ -10,7 +10,6 @@ public static void main(String[] args) {
 		ct++;
 	}
 	int avg=sum/ct;
-	System.out.println(sum);
 	System.out.println(avg);
 }
 }
