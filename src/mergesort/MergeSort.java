@@ -2,11 +2,7 @@ package mergesort;
 
 import java.util.Arrays;
 
-//Write a Java program to merge two sorted arrays into a single sorted array using the two-pointer
-//Given two sorted arrays, merge them into a third array without using any built-in sorting function.
-//Given two sorted arrays, merge them into a single sorted array.
 //Merge sort using two pointer(i,j) approach.
-//timecomplexity O(n+m)
 public class MergeSort {
 
 	public static void main(String[] args) {

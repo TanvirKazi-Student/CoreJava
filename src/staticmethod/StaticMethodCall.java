@@ -1,8 +1,5 @@
 package staticmethod;
 
-import com.mp.ReturnBinaryToDecimal;
-import com.mp.ReturnDecimalToBinary;
-
 public class StaticMethodCall {
 
 	public static void main(String[] args) {

@@ -21,7 +21,7 @@ public class QuickSort {
 	private static int portition(int[] ar, int start, int end) {
 		int ref = ar[start];
 		int i = start, j = end;
-		while (i < j) {
+		while (i < j) {     //pointer not cross each othe
 			while (i <= end && ar[i] <= ref) {
 				i++;
 			}
