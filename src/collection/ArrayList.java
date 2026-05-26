@@ -1,21 +1,26 @@
 package collection;
 
-public class ArrayList<E> {
+import collections.ResizableArray;
+
+public class ArrayList<E> implements collection.ResizableArray<E> {
 
 	Object[] ar;
 	int count = 0;
-	int initialCap = ResizableArray.intialCap;
+	int initialCap = ResizableArray.initialCap;
 
 	ArrayList() {
 		ar = new Object[initialCap];
 	}
 
 	ArrayList(int initialCap) {
-		this.initialCap = initialCap;
-		ar = new Object[initialCap];
+		if (initialCap > 0) {
+			this.initialCap = initialCap;
+			ar = new Object[initialCap];
+		}
 	}
 
-	public boolean add(Object o) {
+//	@Override
+	public boolean add(E o) {
 		if (count < ar.length * ResizableArray.loadFactor) {
 			ar[count] = o;
 			count++;
@@ -25,29 +30,25 @@ public class ArrayList<E> {
 				temp[i] = ar[i];
 			}
 			ar = temp;
+			ar[count] = o;
+			count++;
 		}
-		ar[count] = o;
 		return true;
-	}
-
-	public int size() {
-		return count;
 	}
 
 	public String toString() {
 		String op = "[";
 		for (int i = 0; i < count; i++) {
 			if (i < count - 1) {
-				op = op + ar[i] + " ";
+				op = op + ar[i] + ",";
 			} else {
 				op = op + ar[i];
-
 			}
 		}
 		return op + "]";
-
 	}
 
+	@Override
 	public boolean add(int index, E o) {
 		if (index <= count) {
 			if (count + 1 < ar.length * ResizableArray.loadFactor) {
@@ -55,91 +56,96 @@ public class ArrayList<E> {
 				ar[index] = o;
 				count++;
 				return true;
-			}
-		} else {
-			Object[] temp = new Object[ar.length * 2];
-			for (int i = 0; i < count + 1; i++) {
-				if (i < index) {
-					temp[i] = ar[i];
-				} else if (i == index) {
-					temp[i] = 0;
-				} else {
-					temp[i] = ar[i - 1];
+			} else {
+				Object[] temp = new Object[ar.length * 2];
+				for (int i = 0; i < count + 1; i++) {
+					if (i < index) {
+						temp[i] = ar[i];
+					} else if (i == index) {
+						temp[i] = o;
+					} else {
+						temp[i] = ar[i - 1];
+					}
+					ar = temp;
+					count++;
+					return true;
 				}
-				ar = temp;
-				count++;
-				return true;
 			}
-
 		}
 		throw new ArrayIndexOutOfBoundsException("Cant insert the element");
-
 	}
 
 	private void rightShift(int index) {
 		for (int i = count; i > index; i--) {
 			ar[i] = ar[i - 1];
 		}
-
 	}
 
-	public boolean addAll(int index, ResizableArray<E> ar) {
+	@Override
+	public boolean addAll(collection.ResizableArray<E> ref) {
+		ArrayList<E> a1 = (ArrayList<E>) ref;
+		for (int i = 0; i < a1.count; i++) {
+			this.add((E) a1.get(i));
+		}
+		return true;
+	}
+
+//	@Override
+	public int size() {
+		return count;
+	}
+
+//	@Override
+	public Object get(int index) {
+		if (index >= 0 && index < count) {
+			return (E) ar[index];
+		}
+		throw new IndexOutOfBoundsException("can not find the element");
+	}
+
+	@Override
+	public boolean addAll(int index, collection.ResizableArray<E> ar) {
 		if (index >= 0 && index < count && ar != null && ((ArrayList<E>) ar).count != 0) {
 			ArrayList<E> list = (ArrayList<E>) ar;
-			for (int i = 0; i < this.size(); i++) {
-
-				this.add(index, list.get(i));
+			for (int i = 0; i < list.size(); i++) {
+				this.add(index, (E) list.get(i));
 				index++;
 			}
 			return true;
 		}
 		return false;
-
 	}
 
-	public boolean containsAll(ArrayList<Integer> a2) {
-
-		if (a2 != null && ((ArrayList<E>) a2).count != 0) {
-			ArrayList<E> list = (ArrayList<E>) a2;
-			for (int i = 0; i < list.size(); i++) {
-				if (!this.contains(list.get(i))) {
-					return false;
-				}
-			}
+//	@Override
+	public boolean remove(E o) {
+		int index = indexOf(o);
+		if (index != -1) {
+			leftShift(index);
+			count--;
 			return true;
 		}
 		return false;
+
 	}
 
-	public boolean retainAll(ArrayList<Integer> a2) {
-
-		if (a2 != null || ((ArrayList<E>) a2).count != 0) {
-			ArrayList<E> list = (ArrayList<E>) a2;
-			ArrayList<E> a = new ArrayList<>();
-			for (int i = 0; i < list.size(); i++) {
-				if (this.contains(list.get(i))) {
-					a.add(list.get(i));
-				}
-			}
+	private void leftShift(int index) {
+		for (int i = index; i < count; i++) {
+			ar[i] = ar[i + 1];
 		}
-		return false;
 	}
 
-//	public boolean contains(E o) {
-//		if (count == 0 || ar == null) {
-//			return false;
-//		}
-//		for (int i = 0; i < count; i++) {
-//			if (ar[i].equals(o)) {
-//				return true;
-//			}
-//		}
-//		return false;
-//	}
+	private int indexOf(Object o) {
+		for (int i = 0; i < count; i++) {
+			if (ar[i].equals(o))
+				return i;
+		}
+		return -1;
 
-	public boolean remove(E o) {
-		int index = indexof(o);
-		if (index != -1) {
+	}
+
+//	@Override
+	public boolean remove(int index) {
+		if (index < count) {
 			leftShift(index);
 			count--;
 			return true;
@@ -147,25 +153,64 @@ public class ArrayList<E> {
 		return false;
 	}
 
-	public void leftShift(int index) {
-		for (int i = index; i < count; i++) {
-			ar[i] = ar[i + 1];
+	@Override
+	public boolean removeAll(collection.ResizableArray<E> ar) {
+		ArrayList<E> list = (ArrayList<E>) ar;
+		if (list.size() == 0) {
+			return false;
+		} else {
+			for (int i = 0; i < list.size(); i++) {
+				remove((E) list.get(i));
+			}
 		}
+		return true;
 	}
 
-	public void removeAll(ResizableArray ar) {
+	// @Override
+//	public boolean retainAll(ResizableArray<E> ar) {
+//		if (ar != null || ((ArrayList<E>) ar).count != 0) {
+//			ArrayList<E> list = (ArrayList<E>) ar;
+//			ArrayList<E> a = new ArrayList<>();
+//			for (int i = 0; i < list.size(); i++) {
+//				if (this.contains(list.get(i))) {
+//					a.add(list.get(i));
+//				}
+//			}
+//		}
+//		return false;
+//	}
 
+//	@Override
+	public boolean contains(E o) {
+		return indexOf(o) != -1;
 	}
 
-	public void retainAll() {
+//		@Override
+//	public boolean containsAll(ResizableArray<E> ar) {
+//		if (ar != null && ((ArrayList<E>) ar).count != 0) {
+//			ArrayList<E> list = (ArrayList<E>) ar;
+//			for (int i = 0; i < list.size(); i++) {
+//				if (!this.contains(list.get(i))) {
+//					return false;
+//				}
+//			}
+//			return true;
+//		}
+//		return false;
+//
+//	}
 
-	}
-
+//	@Override
 	public void clear() {
 		for (int i = 0; i < count; i++) {
 			ar[i] = null;
 		}
 		count = 0;
+	}
+
+//	@Override
+	public boolean isEmpty() {
+		return count == 0;
 	}
 
 	public boolean equals(Object o) {
@@ -189,13 +234,7 @@ public class ArrayList<E> {
 		}
 	}
 
-	public E get(int index) {
-		if (index >= 0 && index < count) {
-			return (E) ar[index];
-		}
-		throw new IndexOutOfBoundsException("can not find the element");
-	}
-
+	// @Override
 	public Object[] toArray() {
 
 		Object[] ans = new Object[count];
@@ -207,26 +246,20 @@ public class ArrayList<E> {
 
 	}
 
-	public boolean isEmpty() {
-		return count == 0;
-	}
-
-	private int indexof(E o) {
-		for (int i = 0; i < ar.length; i++) {
-			if (ar[i].equals(o)) {
-				return i;
-			}
-		}
-		return -1;
-
-	}
-
-	public boolean contains(E o) {
-		return indexof(o) != -1;
-	}
-
 	public int hashCode() {
 		return super.hashCode();
+	}
+
+	@Override
+	public boolean retainAll(collection.ResizableArray<E> ar) {
+		// TODO Auto-generated method stub
+		return false;
+	}
+
+	@Override
+	public boolean containsAll(collection.ResizableArray<E> ar) {
+		// TODO Auto-generated method stub
+		return false;
 	}
 
 }

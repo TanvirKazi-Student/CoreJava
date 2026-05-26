@@ -35,16 +35,17 @@ public class Student {
 
 	}
 
-	public void displayStudentData() {
-		System.out.println("Name: " + name);
-		System.out.println("Age: " + age);
-		System.out.println("Year: " + year);
-		System.out.println("Degree: " + degree);
-		System.out.println("Blood: " + blood);
-		System.out.println("Gender: " + gender);
-		System.out.println("Roll: " + roll);
-		System.out.println("Marks: " + marks);
-
-		System.out.println("--------------------------------------------------------------");
-	}
+//not use in real time project 
+//	public void displayStudentData() {
+//		System.out.println("Name: " + name);
+//		System.out.println("Age: " + age);
+//		System.out.println("Year: " + year);
+//		System.out.println("Degree: " + degree);
+//		System.out.println("Blood: " + blood);
+//		System.out.println("Gender: " + gender);
+//		System.out.println("Roll: " + roll);
+//		System.out.println("Marks: " + marks);
+//
+//		System.out.println("--------------------------------------------------------------");
+//	}
 }

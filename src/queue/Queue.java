@@ -16,18 +16,20 @@ public interface Queue<E> {
 
 	E remove();
 
+// method inheret form collection
+	
 	int size();
 
 	boolean isEmpty();
-	
+
 	boolean equals(Object o);
-	
+
 	String toString();
-	
+
 	boolean contains(E ref);
-	
+
 	void shuffle();
-	
-	boolean maknextHead(E ele);
+
+	boolean makenextHead(E ele);
 
 }

@@ -6,6 +6,7 @@ public class StudentDB {
 	private String pass;
 
 	private Student[] db = new Student[10];
+
 	private boolean checkLogin;
 
 	private int size;
@@ -60,104 +61,164 @@ public class StudentDB {
 		}
 	}
 
-	public boolean serchByname(String name) {
+	public boolean searchBy(String attri, Object val) {
 		if (checkLogin) {
 			for (int i = 0; i < size; i++) {
-				if (db[i].name.equals(name)) {
-					return true;
+				switch (attri) {
+				case "name":
+					if (db[i].name.equals(val)) {
+						return true;
+					}
+					break;
+				case "age":
+					if (db[i].age == Integer.parseInt(val.toString())) {
+						return true;
+					}
+					break;
+				case "year":
+					if (db[i].year == Integer.parseInt(val.toString())) {
+						return true;
+					}
+					break;
+				case "degree":
+					if (db[i].degree.equals(val)) {
+						return true;
+
+					}
+					break;
+
+				case "blood":
+					if (db[i].blood.equals(val)) {
+						return true;
+
+					}
+					break;
+
+				case "gender":
+					if (db[i].gender == Integer.parseInt(val.toString())) {
+						return true;
+
+					}
+					break;
+
+				case "roll":
+					if (db[i].roll == Integer.parseInt(val.toString())) {
+						return true;
+
+					}
+					break;
+
+				case "marks":
+					if (db[i].marks == Integer.parseInt(val.toString())) {
+						return true;
+
+					}
+					break;
+
 				}
 			}
 		}
-		System.out.println("Plese login");
-		return false;
-
-	}
-
-	public boolean serchByRoll(int roll) {
-		if (checkLogin) {
-			for (int i = 0; i < size; i++) {
-				if (db[i].roll == roll) {
-					return true;
-				}
-			}
-		}
-		System.out.println("Plese login");
 		return false;
 	}
 
-	public boolean serchByAge(int age) {
-		if (checkLogin) {
-			for (int i = 0; i < size; i++) {
-				if (db[i].age == age) {
-					return true;
-				}
-			}
-		}
-		System.out.println("Plese login");
-		return false;
-	}
-
-	public boolean searchByYear(int year) {
-		if (checkLogin) {
-			for (int i = 0; i < size; i++) {
-				if (db[i].year == year) {
-					return true;
-				}
-			}
-		}
-		System.out.println("Plese login");
-		return false;
-	}
-
-	public boolean searchByDegree(String degree) {
-		if (checkLogin) {
-			for (int i = 0; i < size; i++) {
-				if (db[i].degree.equals(degree)) {
-					return true;
-				}
-			}
-		}
-		System.out.println("plase login");
-		return false;
-	}
-
-	public boolean searchByBlood(String blood) {
-		if (checkLogin) {
-			for (int i = 0; i < size; i++) {
-				if (db[i].blood.equals(blood)) {
-					return true;
-				}
-			}
-		}
-		System.out.println("plase login");
-		return false;
-
-	}
-
-	public boolean searchByGender(char gender) {
-		if (checkLogin) {
-			for (int i = 0; i < size; i++) {
-				if (db[i].gender == gender) {
-					return true;
-				}
-			}
-		}
-		System.out.println("plase login");
-		return false;
-	}
-
-	public boolean searchByMarks(int marks) {
-
-		if (checkLogin) {
-			for (int i = 0; i < size; i++) {
-				if (db[i].marks == marks) {
-					return true;
-				}
-			}
-		}
-		System.out.println("plase login");
-		return false;
-	}
+//	public boolean serchByname(String name) {
+//		if (checkLogin) {
+//			for (int i = 0; i < size; i++) {
+//				if (db[i].name.equals(name)) {
+//					return true;
+//				}
+//			}
+//		}
+//		System.out.println("Plese login");
+//		return false;
+//
+//	}
+//
+//	public boolean serchByRoll(int roll) {
+//		if (checkLogin) {
+//			for (int i = 0; i < size; i++) {
+//				if (db[i].roll == roll) {
+//					return true;
+//				}
+//			}
+//		}
+//		System.out.println("Plese login");
+//		return false;
+//	}
+//
+//	public boolean serchByAge(int age) {
+//		if (checkLogin) {
+//			for (int i = 0; i < size; i++) {
+//				if (db[i].age == age) {
+//					return true;
+//				}
+//			}
+//		}
+//		System.out.println("Plese login");
+//		return false;
+//	}
+//
+//	public boolean searchByYear(int year) {
+//		if (checkLogin) {
+//			for (int i = 0; i < size; i++) {
+//				if (db[i].year == year) {
+//					return true;
+//				}
+//			}
+//		}
+//		System.out.println("Plese login");
+//		return false;
+//	}
+//
+//	public boolean searchByDegree(String degree) {
+//		if (checkLogin) {
+//			for (int i = 0; i < size; i++) {
+//				if (db[i].degree.equals(degree)) {
+//					return true;
+//				}
+//			}
+//		}
+//		System.out.println("plase login");
+//		return false;
+//	}
+//
+//	public boolean searchByBlood(String blood) {
+//		if (checkLogin) {
+//			for (int i = 0; i < size; i++) {
+//				if (db[i].blood.equals(blood)) {
+//					return true;
+//				}
+//			}
+//		}
+//		System.out.println("plase login");
+//		return false;
+//
+//	}
+//
+//	public boolean searchByGender(char gender) {
+//		if (checkLogin) {
+//			for (int i = 0; i < size; i++) {
+//				if (db[i].gender == gender) {
+//					return true;
+//				}
+//			}
+//		}
+//		System.out.println("plase login");
+//		return false;
+//	}
+//
+//	public boolean searchByMarks(int marks) {
+//
+//		if (checkLogin) {
+//			for (int i = 0; i < size; i++) {
+//				if (db[i].marks == marks) {
+//					return true;
+//				}
+//			}
+//		}
+//		System.out.println("plase login");
+//		return false;
+//	}
 
 	public int highestMarksCandidate() {
 		if (checkLogin) {
@@ -223,129 +284,180 @@ public class StudentDB {
 		return -1;
 	}
 
-//bubble sort
-	public void sortByRoll() {
+	public void sortBy(String attri) {
 		if (checkLogin) {
-			for (int i = 0; i < size - 1; i++) {
-				for (int j = 0; j < size - 1 - i; j++) {
-					if (db[j].roll > db[j + 1].roll) {
-						Student temp = db[j];
-						db[j] = db[j + 1];
-						db[j + 1] = temp;
+			if (attri == "name" || attri == "age" || attri == "year" || attri == "degree" || attri == "blood"
+					|| attri == "gender" || attri == "roll" || attri == "marks") {
+				for (int i = 0; i < size - 1; i++) {
+					for (int j = 0; j < size - 1; j++) {
+						if (comparBy(db[j], db[j + 1], attri) > 0) {
+							Student temp = db[j];
+							db[j] = db[j + 1];
+							db[j + 1] = temp;
+
+						}
 					}
 				}
 			}
+		}
+	}
+
+	private int comparBy(Student s1, Student s2, String attri) {
+		switch (attri) {
+		case "age":
+			return compare(s1.age, s2.age);
+
+		case "year":
+			return compare(s1.year, s2.year);
+
+		case "roll":
+			return compare(s1.roll, s2.roll);
+
+		case "marks":
+			return compare(s1.marks, s2.marks);
+
+		case "name":
+			return s1.name.compareTo(s2.name);
+
+		case "blood":
+			return s1.blood.compareTo(s2.blood);
+		}
+		return 0;
+	}
+
+	private int compare(int d1, int d2) {
+		if (d1 > d2) {
+			return +1;
+		} else if (d1 < d2) {
+			return -1;
 		} else {
-			System.out.println("Please login");
+			return 0;
 		}
 	}
 
-// bubble sort
-	public void sortByName() {
-		if (checkLogin) {
-			for (int i = 0; i < size - 1; i++) {
-				for (int j = 0; j < size - 1 - i; j++) {
-					if (db[j].name.compareTo(db[j + 1].name) > 0) {
-						Student temp = db[j];
-						db[j] = db[j + 1];
-						db[j + 1] = temp;
-					}
-				}
-			}
-		} else {
-			System.out.println("Please login");
-		}
-	}
-
-// bubble sort
-	public void sortByAge() {
-		if (checkLogin) {
-			for (int i = 0; i < size - 1; i++) {
-				for (int j = 0; j < size - i - 1; j++) {
-					if (db[j].age > db[j + 1].age) {
-						Student temp = db[j];
-						db[j] = db[j + 1];
-						db[j + 1] = temp;
-					}
-				}
-			}
-		} else {
-			System.out.println("Please login");
-		}
-	}
-
-// merge sort
-	public void sortByMark() {
-		dived(db, 0, size - 1);
-	}
-
-	public static void dived(Student[] db, int str, int end) {
-		if (str < end) {
-			int mid = str + (end - str) / 2;
-			dived(db, str, mid);
-			dived(db, mid + 1, end);
-			conqure(db, str, mid, end);
-		}
-
-	}
-
-	public static void conqure(Student[] db, int str, int mid, int end) {
-		Student[] temp = new Student[end - str + 1];
-		int idx1 = str, idx2 = mid + 1, k = 0;
-		while (idx1 <= mid && idx2 <= end) {
-			if (db[idx1] != null && db[idx2] != null) {
-				if (db[idx1].marks < db[idx2].marks) {
-					temp[k++] = db[idx1++];
-				} else {
-					temp[k++] = db[idx2++];
-				}
-			}
-		}
-		while (idx1 <= mid) {
-			temp[k++] = db[idx1++];
-		}
-		while (idx2 <= end) {
-			temp[k++] = db[idx2++];
-		}
-
-		for (int i = 0; i < temp.length; i++) {
-			db[str + i] = temp[i];
-		}
-	}
-
-	// quick sort
-	public void sortByYear() {
-		quickSort(db, 0, size - 1);
-	}
-
-	public static void quickSort(Student[] db, int str, int end) {
-		if (str < end) {
-			int partIdx = partition(db, str, end);
-			quickSort(db, str, partIdx - 1);
-			quickSort(db, partIdx + 1, end);
-		}
-	}
-
-	public static int partition(Student[] db, int str, int end) {
-		Student piote = db[end];
-		int idx = str - 1, j;
-		for (j = str; j < end; j++) {
-			if (db[j].year <= piote.year) {
-				idx++;
-				Student temp = db[idx];
-				db[idx] = db[j];
-				db[j] = temp;
-			}
-		}
-		// pivit stor into meddale
-		idx++;
-		Student temp = db[idx];
-		db[idx] = piote;
-		db[end] = temp;
-
-		return idx;
-
-	}
+//	// bubble sort
+//	public void sortByRoll() {
+//		if (checkLogin) {
+//			for (int i = 0; i < size - 1; i++) {
+//				for (int j = 0; j < size - 1 - i; j++) {
+//					if (db[j].roll > db[j + 1].roll) {
+//						Student temp = db[j];
+//						db[j] = db[j + 1];
+//						db[j + 1] = temp;
+//					}
+//				}
+//			}
+//		} else {
+//			System.out.println("Please login");
+//		}
+//	}
+//
+//	// bubble sort
+//	public void sortByName() {
+//		if (checkLogin) {
+//			for (int i = 0; i < size - 1; i++) {
+//				for (int j = 0; j < size - 1 - i; j++) {
+//					if (db[j].name.compareTo(db[j + 1].name) > 0) {
+//						Student temp = db[j];
+//						db[j] = db[j + 1];
+//						db[j + 1] = temp;
+//					}
+//				}
+//			}
+//		} else {
+//			System.out.println("Please login");
+//		}
+//	}
+//
+//	//// bubble sort
+//	public void sortByAge() {
+//		if (checkLogin) {
+//			for (int i = 0; i < size - 1; i++) {
+//				for (int j = 0; j < size - i - 1; j++) {
+//					if (db[j].age > db[j + 1].age) {
+//						Student temp = db[j];
+//						db[j] = db[j + 1];
+//						db[j + 1] = temp;
+//					}
+//				}
+//			}
+//		} else {
+//			System.out.println("Please login");
+//		}
+//	}
+//
+//	//// merge sort
+//	public void sortByMark() {
+//		dived(db, 0, size - 1);
+//	}
+//
+//	public static void dived(Student[] db, int str, int end) {
+//		if (str < end) {
+//			int mid = str + (end - str) / 2;
+//			dived(db, str, mid);
+//			dived(db, mid + 1, end);
+//			conqure(db, str, mid, end);
+//		}
+//
+//	}
+//
+//	public static void conqure(Student[] db, int str, int mid, int end) {
+//		Student[] temp = new Student[end - str + 1];
+//		int idx1 = str, idx2 = mid + 1, k = 0;
+//		while (idx1 <= mid && idx2 <= end) {
+//			if (db[idx1] != null && db[idx2] != null) {
+//				if (db[idx1].marks < db[idx2].marks) {
+//					temp[k++] = db[idx1++];
+//				} else {
+//					temp[k++] = db[idx2++];
+//				}
+//			}
+//		}
+//		while (idx1 <= mid) {
+//			temp[k++] = db[idx1++];
+//		}
+//		while (idx2 <= end) {
+//			temp[k++] = db[idx2++];
+//		}
+//
+//		for (int i = 0; i < temp.length; i++) {
+//			db[str + i] = temp[i];
+//		}
+//	}
+//
+//	// quick sort
+//	public void sortByYear() {
+//		quickSort(db, 0, size - 1);
+//	}
+//
+//	public static void quickSort(Student[] db, int str, int end) {
+//		if (str < end) {
+//			int partIdx = partition(db, str, end);
+//			quickSort(db, str, partIdx - 1);
+//			quickSort(db, partIdx + 1, end);
+//		}
+//	}
+//
+//	public static int partition(Student[] db, int str, int end) {
+//		Student piote = db[end];
+//		int idx = str - 1, j;
+//		for (j = str; j < end; j++) {
+//			if (db[j].year <= piote.year) {
+//				idx++;
+//				Student temp = db[idx];
+//				db[idx] = db[j];
+//				db[j] = temp;
+//			}
+//		}
+//		// pivit stor into meddale
+//		idx++;
+//		Student temp = db[idx];
+//		db[idx] = piote;
+//		db[end] = temp;
+//
+//		return idx;
+//
+//	}
 
 	public boolean removedByName(String name) {
 		if (checkLogin) {

@@ -18,35 +18,32 @@ public class StudentDriver {
 		sdb1.addStudent("Neha", 20, 3, "BCA", "A+", 'F', 107, 95);
 		sdb1.addStudent("Arjun", 23, 4, "B.tech", "B+", 'M', 106, 81);
 
+		System.out.println("----------------------------------------------------");
+
 		sdb1.printDB();
 
-//		System.out.println(sdb1.serchByname("Amit"));
-//		System.out.println(sdb1.serchByRoll(102));
-//		System.out.println(sdb1.serchByAge(21));
-//		System.out.println(sdb1.searchByYear(3));
-//		System.out.println(sdb1.searchByBlood("O+"));
-//		System.out.println(sdb1.searchByGender('M'));
-//		System.out.println(sdb1.searchByMarks(85));
+		System.out.println("----------------------------------------------------");
 
-//	    System.out.println(sdb1.highestMarksCandidate());
-//		System.out.println(sdb1.secondHigHestMarksCandidate());
-//	    System.out.println(sdb1.lowestMarksCandidate());
-//		System.out.println(sdb1.secondlowestMarksCandidate());
+		System.out.println(sdb1.searchBy("name", "Amit"));
+		System.out.println(sdb1.searchBy("age", 20));
 
-//		sdb1.sortByRoll();
-//		sdb1.printDB();
-//		sdb1.sortByName();
-//		sdb1.printDB();
-//		sdb1.sortByAge();
-//		sdb1.printDB();
-//		sdb1.sortByMark();
-//		sdb1.printDB();
-//		sdb1.sortByYear();
-//		sdb1.printDB();
+		System.out.println("--------------------------------------------------------");
+
+		System.out.println(sdb1.highestMarksCandidate());
+		System.out.println(sdb1.secondHigHestMarksCandidate());
+		System.out.println(sdb1.lowestMarksCandidate());
+		System.out.println(sdb1.secondlowestMarksCandidate());
+
+		System.out.println("-----------------------------------------------------------");
+
+		sdb1.sortBy("roll");
+		sdb1.sortBy("name");
+		sdb1.printDB();
+
+		System.out.println("-----------------------------------------------------------");
 
 		sdb1.removedByName("Sita");
 		sdb1.printDB();
-//		sdb1.updateStudent("");
 
 	}
 }
