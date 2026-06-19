@@ -1,7 +1,7 @@
 package upcasting;
 
 public class Sun extends Father {
-	@override
+	@Override
 	public void proparty() {
 		System.out.println("Suns ested");
 	}
