@@ -4,6 +4,7 @@ import java.util.Arrays;
 
 public class Array {
 	public static void main(String[] args) {
+		
 		// way to create Array object
 		int[] ar;//create refreance variable
 		ar = new int[5];//create array object
