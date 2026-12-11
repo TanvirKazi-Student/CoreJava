@@ -319,7 +319,7 @@ public class StudentDB {
 		}
 	}
 
-	//// bubble sort
+	// bubble sort
 	public void sortByAge() {
 		if (checkLogin) {
 			for (int i = 0; i < size - 1; i++) {
@@ -336,7 +336,7 @@ public class StudentDB {
 		}
 	}
 
-	//// merge sort
+	// merge sort
 	public void sortByMark() {
 		dived(db, 0, size - 1);
 	}

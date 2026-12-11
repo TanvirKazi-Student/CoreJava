@@ -1,7 +1,7 @@
 package com.ap;
 
 import java.util.Arrays;
-// also one me way write which is good
+// Here use two for loop
 public class InsertElementAtIndex {
 
 	public static void main(String[] args) {

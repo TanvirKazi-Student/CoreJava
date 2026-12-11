@@ -28,3 +28,7 @@ public class InsertElement {
 		}
 	}
 }
+
+
+//This program inserts a new number at a specific position (index) inside an existing array by 
+//creating a larger copy and shifting the remaining elements to the right.

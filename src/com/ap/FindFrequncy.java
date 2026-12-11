@@ -1,5 +1,5 @@
 package com.ap;
-
+//not prefer only extra way
 //use two pointer approach which is used in occurrence problem.
 public class FindFrequncy {
 
@@ -37,7 +37,7 @@ public class FindFrequncy {
 }
 
 
-//
+
 //if (visited[k]) continue;
 //
 //👉 visited[7] = true → SKIP ❌

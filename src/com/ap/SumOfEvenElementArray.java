@@ -13,29 +13,3 @@ public class SumOfEvenElementArray {
 		System.out.println(sum);
 	}
 }
-
-//6️⃣ Real Life Example (Sales Data)
-//
-//Suppose a shop records daily sales in an array.
-//
-//sales = {1000, 2000, 1500, 3000}
-//
-//Find:
-//
-//Total sales
-//
-//Average sales
-
-//
-//7️⃣ Find Pair With Given Sum
-//
-//Common coding test question
-//
-//Input
-//
-//[2,7,11,15]
-//Target = 9
-//
-//Output
-//
-//2 + 7 = 9

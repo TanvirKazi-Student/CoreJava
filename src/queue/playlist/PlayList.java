@@ -8,7 +8,7 @@ public class PlayList {
 
 	private ArrayQueue<Song> list = new ArrayQueue<Song>();
 
-	private PlayList() {
+	public PlayList() {
 
 	}
 

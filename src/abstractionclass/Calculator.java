@@ -1,7 +1,7 @@
 package abstractionclass;
 
 public abstract class Calculator {
-
+    
 	public abstract void addition(int a, int b);
 
 	public abstract void substraction(int a, int b);// abstract method,
@@ -12,5 +12,6 @@ public abstract class Calculator {
 		int res = (int) (a / b);
 		System.out.println(res);
 	}
-
+	
+	
 }

@@ -5,7 +5,7 @@ import java.util.Arrays;
 public class OccurranceOfGivenElement {
 
 	public static void main(String[] args) {
-		int[] a = { 1, 2, 3,5, 4, 5, 5 };
+		int[] a = { 1, 2, 3, 5, 4, 5, 5 };
 		System.out.println(OccuranceOfElement(a, 5));
 	}
 
@@ -17,7 +17,7 @@ public class OccurranceOfGivenElement {
 			if (a[i] == ele) {
 				count++;
 			}
-			if (i != j && a[j] == ele) {//use i != j becaues at point both i j meet one point
+			if (i != j && a[j] == ele) {// use i != j becaues at point both i j meet one point
 				count++;
 			}
 			i++;

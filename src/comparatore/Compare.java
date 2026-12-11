@@ -43,6 +43,7 @@ public class Compare {
 		db.add(new Employee("Rani", 5433, 35078.0, 5, "Data Scienticst"));
 		db.add(new Employee("Rasmi", 5432, 35090.0, 4, "HR"));
 		db.add(new Employee("Rasmi", 5432, 35090.0, 4, "HR"));
+		
 //		db.add(null);
 //		System.out.println(db);
 //

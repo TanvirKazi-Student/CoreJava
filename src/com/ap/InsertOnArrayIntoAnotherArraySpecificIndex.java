@@ -7,7 +7,7 @@ public class InsertOnArrayIntoAnotherArraySpecificIndex {
 	public static void main(String[] args) {
 		int[] a = { 10,20,30,40 };
 		int[] b = {1 ,2 ,3};
-		System.out.println(Arrays.toString(insertArray(a, 2, b)));
+		System.out.println(Arrays.toString(insertArray(a, 4, b)));
 	}
 
 	public static int[] insertArray(int[] ar, int index, int[] b) {
@@ -34,3 +34,7 @@ public class InsertOnArrayIntoAnotherArraySpecificIndex {
 	}
 
 }
+
+//"Given two arrays a and b, insert array b into array a at index pos without using built-in collection classes like ArrayList."
+//"Write a method insertArray(int[] ar, int index, int[] b) that merges b inside ar starting at index and shifts the remaining elements to the right."
+//"How do you splice one array into another array at a specific position in Java?"

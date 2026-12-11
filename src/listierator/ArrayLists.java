@@ -21,10 +21,16 @@ public class ArrayLists {
 		e1.add(90);
 		e1.add(100);
 
-		ListIterator<Integer> i = e1.listIterator(e1.size());
+		ListIterator<Integer> i = e1.listIterator();
 
-		while (i.hasPrevious()) {
-			System.out.println(i.previous());
+		while (i.hasNext()) {
+			System.out.println(i.next());
+		}
+		
+		ListIterator<Integer> i2 = e1.listIterator(e1.size());
+
+		while (i2.hasPrevious()) {
+			System.out.println(i2.previous());
 		}
 	}
 }

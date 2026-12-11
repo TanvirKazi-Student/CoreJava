@@ -4,18 +4,20 @@ import java.util.Arrays;
 
 public class Flight {
 
-	String name;// Air India, IndiGo, SpiceJet
-	String no;// AI101, 6E2345
-	String start;// Pune
-	String end;// Mumbai
-	String type;// Domestic / International
-	String classType; // Economy / Business / First Class
-	String startTime; // 10:30 AM
-	String endTime; // 12:45 PM
-	int dist;// Distance in KM
-	String departureAirport; // Chhatrapati Shivaji Airport
-	String arrivalAirport; // Indira Gandhi Airport
-
+	String name;              // Airline Name
+	String no;                // Flight Number
+	String start;             // Source City
+	String end;               // Destination City
+	String type;              // Domestic/International
+	String classType;         // Economy/Business/First
+	String startTime;         // Departure Time
+	String endTime;           // Arrival Time
+	int dist;                 // Distance
+	String departureAirport;  // Departure Airport
+	String arrivalAirport;    // Arrival Airport
+	double fare;              // Ticket Price
+	
+	
 	public Flight() {
 		super();
 		// TODO Auto-generated constructor stub
@@ -50,12 +52,20 @@ public class Flight {
 		System.out.println("------------");
 
 	}
-
+	
 	@Override
 	public String toString() {
-		return "Flight [name =" + name + " , no = " + no + " , start = " + start + " , end =" + end + " , type = "
-				+ type + " , classType =" + classType + " , startTime =" + startTime + " , endTime =" + endTime
-				+ " , dist =" + dist + " , departureAirport =" + departureAirport + " , arrivalAirport ="
-				+ arrivalAirport + "]";
+		return "\nFlight [name=" + name 
+				+ ", no=" + no 
+				+ ", start=" + start 
+				+ ", end=" + end 
+				+ ", type=" + type
+				+ ", classType=" + classType 
+				+ ", startTime=" + startTime 
+				+ ", endTime=" + endTime
+				+ ", dist=" + dist + " KM"
+				+ ", departureAirport=" + departureAirport
+				+ ", arrivalAirport=" + arrivalAirport 
+				+ "]";
 	}
 }

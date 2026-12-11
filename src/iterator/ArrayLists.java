@@ -20,7 +20,7 @@ public class ArrayLists {
 		a1.add(80);
 		a1.add(90);
 		a1.add(100);
-//
+
 //		for (Integer i : a1) {
 //			System.out.println(i);
 //		}

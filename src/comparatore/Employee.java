@@ -25,7 +25,7 @@ public class Employee implements Comparable<Employee> {
 
 	@Override
 	public String toString() {
-		return "Employee [name=" + name + ", id=" + id + ", salary=" + salary + ", experience=" + experience
+		return "\n Employee [name=" + name + ", id=" + id + ", salary=" + salary + ", experience=" + experience
 				+ ", designation=" + designation + "]";
 	}
 

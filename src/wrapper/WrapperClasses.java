@@ -3,35 +3,36 @@ package wrapper;
 import java.util.ArrayList;
 
 import com.np.Char;
+
 //Wrapper classes provide a way to use primitive data types (int, boolean, etc..) as objects.
 public class WrapperClasses {
 
 	public static void main(String[] args) {
-		
+
 //Sometimes you must use wrapper classes, for example when working with Collection objects, such as ArrayList,
 //where primitive types cannot be used (the list can only store objects):
 
 //ArrayList<int> myNumbers = new ArrayList<int>(); // Invalid
-ArrayList<Integer> myNumbers = new ArrayList<Integer>(); // Valid
+		ArrayList<Integer> myNumbers = new ArrayList<Integer>(); // Valid
 
 //creating wrapper object
-		
-	Integer myInt = 5;
-    Double myDouble = 5.99;
-    Character myChar = 'A';
-    System.out.println(myInt);
-    System.out.println(myDouble);
-    System.out.println(myChar);
-		
+
+		Integer myInt = 5;
+		Double myDouble = 5.99;
+		Character myChar = 'A';
+		System.out.println(myInt);
+		System.out.println(myDouble);
+		System.out.println(myChar);
+
 //following methods are used to get the value associated with the corresponding wrapper object
 
-	Integer myInt1 = 5;
-    Double myDouble1 = 5.99;
-    Character myChar1 = 'A';
-    System.out.println(myInt1.intValue());
-    System.out.println(myDouble1.doubleValue());
-    System.out.println(myChar1.charValue());
-		
+		Integer myInt1 = 5;
+		Double myDouble1 = 5.99;
+		Character myChar1 = 'A';
+		System.out.println(myInt1.intValue());
+		System.out.println(myDouble1.doubleValue());
+		System.out.println(myChar1.charValue());
+
 //all the examples of the boxing
 
 		byte b = 10;
@@ -42,8 +43,8 @@ ArrayList<Integer> myNumbers = new ArrayList<Integer>(); // Valid
 		Short s1 = new Short(s);
 		System.out.println(s1);
 
-		int i = 100;
-		Integer i1 = new Integer(i);// boxing
+		int i = 40;
+		Integer i1 = new Integer(i);
 		System.out.println(i1);
 
 		long l = 40000L;
@@ -64,7 +65,6 @@ ArrayList<Integer> myNumbers = new ArrayList<Integer>(); // Valid
 
 		boolean bs = false;
 		Boolean b2 = new Boolean(bs);
-		
 
 		// wrapper class unboxing
 
@@ -73,11 +73,11 @@ ArrayList<Integer> myNumbers = new ArrayList<Integer>(); // Valid
 		System.out.println(bu);
 
 		Short shortObj = new Short((short) 20);
-		Short su = shortObj.shortValue();
+		short su = shortObj.shortValue();
 		System.out.println(su);
 
-		Integer intObj = new Integer(40);
-		int iu = intObj.intValue();
+		Integer integerObj = new Integer((Integer) 40);
+		int iu = integerObj.intValue();
 		System.out.println(iu);
 
 		Long longObj = new Long(400000L);
@@ -103,16 +103,17 @@ ArrayList<Integer> myNumbers = new ArrayList<Integer>(); // Valid
 		// doing for all primitive types
 
 		Integer i11 = new Integer(10);
-		Integer i2 = new Integer(100);
+		Integer i2 = new Integer(10);
 
-		System.out.println(i11 == i2);// compare refarance  F
-		System.out.println(i11.equals(i2));// compare data  F
-		System.out.println(i11.hashCode());//F
-		System.out.println(i2.hashCode());//F
+		System.out.println(i11 == i2);// compare refarance F
+		System.out.println(i11.equals(i2));// compare Data F
+		System.out.println(i11.hashCode());// F
+		System.out.println(i2.hashCode());// F
 
-		//Another useful method is the toString() method, which is used to convert wrapper objects to strings.
-	Integer myInt11 = 100;
-    String myString = myInt11.toString();
-    System.out.println(myString.length());
+		// Another useful method is the toString() method, which is used to convert
+		// wrapper objects to strings.
+		Integer myInt11 = 100;
+		String myString = myInt11.toString();
+		System.out.println(myString.length());
 	}
 }

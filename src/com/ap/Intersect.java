@@ -36,3 +36,7 @@ public class Intersect {
 
 	}
 }
+
+//"Given two integer arrays a and b, return a new array containing only the elements that appear in both arrays."
+//"How do you find common elements between two arrays using only basic arrays and loops?"
+//"Given a = [1, 2, 3, 4, 5] and b = [2, 3, 6], write a method intersector(int[] a, int[] b) that outputs [2, 3]."

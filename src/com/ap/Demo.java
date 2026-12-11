@@ -6,23 +6,23 @@ import java.util.Arrays;
 public class Demo {
 
 	public static void main(String[] args) {
-		int[] a = { 5, 5, 7, 8, 8, 9, 9, 10, 10 };
-		System.out.println(Arrays.toString(removeDuplicate(a)));
 
+		int[] num = { 5, 5, 7, 8, 8, 9, 9, 10, 10 };
+		System.out.println(Arrays.toString(removeduplicated(num)));
 	}
 
-	public static int[] removeDuplicate(int[] a) {
-		int[] ans = new int[a.length];
-		int i = 0;
-		for (int j = 1, k = 0; j < a.length; j++) {
-			if (a[i] != a[j]) {
-				i++;
-				a[i] = a[j];
-				ans[k] = a[i];
+	public static int[] removeduplicated(int[] num) {
+		int[] ans = new int[num.length];
+		ans[0]=num[0];
+		int k = 1;
+		for (int i = 1; i < num.length; i++) {
+			if (num[i] != num[i - 1] ) {
+				ans[k] = num[i];
+				k++;
 			}
-			
 		}
 		return ans;
+
 	}
 
 }

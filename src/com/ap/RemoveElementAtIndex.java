@@ -3,8 +3,8 @@ package com.ap;
 import java.util.Arrays;
 
 public class RemoveElementAtIndex {
-
-	// also one me way write which is good
+//not prefered
+	// also one way write which is good
 
 	public static void main(String[] args) {
 		int[] a = { 3, 4, 6, 3, 2 };

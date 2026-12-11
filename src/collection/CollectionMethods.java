@@ -5,6 +5,7 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.Comparator;
 
+// static method of collection
 public class CollectionMethods {
 
 	public static void main(String[] args) {

@@ -4,13 +4,17 @@ public class CheckArraySortedOrNot {
 
 	public static void main(String[] args) {
 		int[] a = { 1, 2, 3, 4, 5 };
-		boolean b = isArraySorted(a);
-		System.out.println(b);
+		boolean b = isSorted(a);
+		if (b) {
+			System.out.println("sorted array");
+		} else {
+			System.out.println("not sorted array");
+		}
 	}
 
-	public static boolean isArraySorted(int[] a) {
-		for (int i = 0; i < a.length - 1; i++) {
-			if (a[i] > a[i + 1]) {
+	public static boolean isSorted(int[] arr) {
+		for (int i = 1; i < arr.length; i++) {
+			if (arr[i] < arr[i - 1]) { // not use a[i] < a[i+1] return true
 				return false;
 			}
 		}

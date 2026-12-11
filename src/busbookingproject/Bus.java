@@ -163,7 +163,8 @@ public class Bus {
 								|| j2 % 2 != 0 && seats[i2][j2 - 1] == null) {
 							reserveSeats(i2, j2, name2, age2, gen2, phon2, bording, dest, email2);
 						}
-						else if (j2 % 2 == 0 && seats[i2][j2+1]!=null && seats[i2][j2 + 1].gen == gen || j2 % 2 != 0 && seats[i2][j2-1]!=null&& seats[i2][j2 - 1].gen==gen) {
+						else if (j2 % 2 == 0 && seats[i2][j2+1]!=null && seats[i2][j2 + 1].gen == gen || 
+								j2 % 2 != 0 && seats[i2][j2-1]!=null&& seats[i2][j2 - 1].gen==gen) {
 							reserveSeats(i2, j2, name2, age2, gen2, phon2, bording, dest, email2);
 						}
 						else {

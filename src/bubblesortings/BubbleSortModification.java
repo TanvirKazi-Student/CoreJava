@@ -12,9 +12,9 @@ public class BubbleSortModification {
 	}
 
 	public static int bubbleSortModification(int[] a) {
-		boolean check = false;
 		int passCount = 0;
 		for (int i = 0; i < a.length - 1; i++) {
+			boolean check = false;
 			for (int j = 0; j < a.length - 1 - i; j++) {
 				passCount++;
 				if (a[j] > a[j + 1]) {
@@ -23,9 +23,9 @@ public class BubbleSortModification {
 					a[j] = a[j + 1];
 					a[j + 1] = temp;
 				}
-				if (!check) {
-					break;
-				}
+			}
+			if (!check) {
+				break;
 			}
 		}
 		return passCount;
